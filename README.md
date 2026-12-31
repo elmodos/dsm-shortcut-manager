@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/elmodos/dsm-shortcut-manager/actions/workflows/ci.yml"><img src="https://github.com/elmodos/dsm-shortcut-manager/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+</p>
+
+<p align="center">
   <img src="docs/desktop.png" width="720" alt="DSM desktop with Home Assistant and Proxmox shortcuts next to Control Panel and File Station, and the Shortcut Manager window">
 </p>
 
