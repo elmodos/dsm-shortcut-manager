@@ -40,7 +40,9 @@ regular app and opens in a new browser tab.
 
 ## Installation
 
-1. [Build the package](#building), there are no ready-made releases yet.
+1. Download the `.spk` file from the
+   [latest release](https://github.com/elmodos/dsm-shortcut-manager/releases/latest),
+   or [build it yourself](#building).
 2. In DSM, open **Package Center → Manual Install** and choose the `.spk` file.
 3. Reload the DSM page and open **Shortcut Manager** from the main menu.
 
@@ -79,6 +81,18 @@ The package is written to `dist/`. Run the tests on Linux with:
 ```sh
 python3 -B -m unittest discover tests
 ```
+
+### Releasing
+
+Change `VERSION` in `build.py`, commit it, then push a tag with the same version:
+
+```sh
+git tag v1.2.3-0010
+git push origin v1.2.3-0010
+```
+
+GitHub Actions runs the tests, builds the package and publishes the release. It
+stops if the tag and `VERSION` differ.
 
 ## Project structure
 
