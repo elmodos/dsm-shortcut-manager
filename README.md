@@ -8,6 +8,10 @@
   Put links to your other services on the DSM desktop, with icons that look at home there.
 </p>
 
+<p align="center">
+  <img src="docs/desktop.png" width="720" alt="DSM desktop with Home Assistant and Proxmox shortcuts next to Control Panel and File Station, and the Shortcut Manager window">
+</p>
+
 Shortcut Manager is a DSM 7 package. It opens as a window inside DSM, where you
 add links to anything with a web address: Proxmox, Home Assistant, a router,
 another NAS. Each link appears on the desktop and in the main menu like a
@@ -40,6 +44,10 @@ The package is not signed by Synology, so DSM shows a warning about an unknown
 publisher during installation.
 
 ## Usage
+
+<p align="center">
+  <img src="docs/window.png" width="720" alt="Shortcut Manager window: the list of links, icon preview, address, background, overlay, outline and size settings">
+</p>
 
 1. Press **Add link**, then enter a name and an address, including the port if
    the service uses one.
@@ -78,6 +86,7 @@ python3 -B -m unittest discover tests
 | `package/ui/manager.js` | DSM window and the *Apply changes* restart |
 | `package/ui/index.html`, `page.js`, `page.css` | The interface inside the window |
 | `assets/` | App icon, `icon.png` is exported from `icon.svg` at 1024×1024 |
+| `docs/` | Screenshots |
 | `tests/` | Backend tests |
 
 ## How it works
@@ -93,4 +102,5 @@ in your browser and stored on the NAS, and nothing is sent to other servers.
 [MIT](LICENSE)
 
 This project is not affiliated with or endorsed by Synology Inc. Synology and
-DSM are trademarks of Synology Inc.
+DSM are trademarks of Synology Inc. Other product
+names and logos in the screenshots belong to their respective owners.
