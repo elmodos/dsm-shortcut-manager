@@ -1,0 +1,96 @@
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="Shortcut Manager icon">
+</p>
+
+<h1 align="center">Shortcut Manager for Synology DSM</h1>
+
+<p align="center">
+  Put links to your other services on the DSM desktop, with icons that look at home there.
+</p>
+
+Shortcut Manager is a DSM 7 package. It opens as a window inside DSM, where you
+add links to anything with a web address: Proxmox, Home Assistant, a router,
+another NAS. Each link appears on the desktop and in the main menu like a
+regular app and opens in a new browser tab.
+
+## Features
+
+- **Your own icons.** Upload a PNG, SVG, JPEG or WebP logo, or use letters.
+- **Backgrounds, overlays and outlines.** Add a coloured square or circle, a
+  small corner badge (arrow, globe, house, cloud, lock or box), and an outline
+  for logos that get lost on the wallpaper.
+- **Live preview** on dark and light backgrounds, in several sizes.
+- **Batch changes.** Edits are kept as a draft until you press *Apply changes*.
+- **Admin-only links** that other DSM users do not see.
+- **Sharp icons** with fractional display scaling such as 125%.
+- Links are kept when the package is upgraded.
+
+## Requirements
+
+- DSM 7.0 or later. Tested on DSM 7.4.1 only.
+- An administrator account. Only administrators can open the window.
+
+## Installation
+
+1. [Build the package](#building), there are no ready-made releases yet.
+2. In DSM, open **Package Center → Manual Install** and choose the `.spk` file.
+3. Reload the DSM page and open **Shortcut Manager** from the main menu.
+
+The package is not signed by Synology, so DSM shows a warning about an unknown
+publisher during installation.
+
+## Usage
+
+1. Press **Add link**, then enter a name and an address, including the port if
+   the service uses one.
+2. Choose an icon and adjust it until you like the preview.
+3. Press **Apply changes**. DSM reloads and the window closes, so save your work
+   in other DSM windows first.
+
+Good to know:
+
+- *Administrators only* hides the icon. It does not restrict access to the
+  service itself.
+- Uninstalling the package removes its links from DSM.
+
+## Building
+
+You need Python 3.8 or later and [Pillow](https://python-pillow.org).
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 build.py
+```
+
+The package is written to `dist/`. Run the tests on Linux with:
+
+```sh
+python3 -B -m unittest discover tests
+```
+
+## Project structure
+
+| Path | Contents |
+|---|---|
+| `build.py` | Builds the `.spk` file |
+| `package/bin/links.py` | Stores the links and writes the DSM desktop config |
+| `package/ui/api.cgi` | Backend of the window, checks the DSM session |
+| `package/ui/manager.js` | DSM window and the *Apply changes* restart |
+| `package/ui/index.html`, `page.js`, `page.css` | The interface inside the window |
+| `assets/` | App icon, `icon.png` is exported from `icon.svg` at 1024×1024 |
+| `tests/` | Backend tests |
+
+## How it works
+
+The package runs as its own unprivileged user, not as root. DSM reads desktop
+links from a config file in the package and caches it, so *Apply changes* saves
+the links and restarts the package through the same DSM API that Package Center
+uses. The config is then generated again from the saved links. Icons are drawn
+in your browser and stored on the NAS, and nothing is sent to other servers.
+
+## License
+
+[MIT](LICENSE)
+
+This project is not affiliated with or endorsed by Synology Inc. Synology and
+DSM are trademarks of Synology Inc.

@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+:root { --blue: #057feb; --text: #414b55; --muted: #66727e; --line: #dfe4e9; --soft: #f5f7f9; }
+html, body { height: 100%; }
+body { margin: 0; font: 13px/1.45 Verdana, "DejaVu Sans", Arial, sans-serif; color: var(--text); background: #fff; display: flex; flex-direction: column; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+#body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(220px, 32%) minmax(0, 1fr); }
+aside { border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+.bar { display: flex; gap: 8px; padding: 12px; }
+.btn { padding: 6px 14px; border: 1px solid #c4ccd4; border-radius: 3px; background: #fff; }
+.btn:hover { background: var(--soft); }
+.btn.main { background: var(--blue); border-color: var(--blue); color: #fff; }
+.btn.main:hover { background: #0470d0; }
+.btn:disabled { opacity: .45; cursor: default; }
+#list { list-style: none; margin: 0; padding: 0 8px 8px; overflow: auto; flex: 1; }
+#list button { width: 100%; display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 7px 8px; border: 0; border-radius: 4px; background: none; text-align: left; }
+#list button:hover { background: var(--soft); }
+#list button[aria-current=true] { background: #e3f1fe; }
+#list b, #list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#list span { min-width: 0; }
+#list small { color: var(--muted); font-size: 11px; }
+#list i { font-style: normal; font-size: 11px; padding: 1px 7px; border-radius: 9px; background: #fff1de; color: #8a4600; }
+#list .gone b { text-decoration: line-through; }
+
+#editor { overflow: auto; padding: 16px 20px 24px; }
+.preview { position: sticky; top: 0; z-index: 1; display: flex; margin-bottom: 18px; box-shadow: 0 0 0 16px #fff; }
+.preview div { flex: 1; display: flex; gap: 16px; justify-content: center; align-items: center; height: 104px; }
+.preview div:first-child { border-radius: 6px 0 0 6px; }
+.preview div:last-child { border-radius: 0 6px 6px 0; }
+.preview div:first-child { background: linear-gradient(135deg, #1b3a5c, #14202e); }
+.preview div:last-child { background: linear-gradient(135deg, #eef3f7, #cbd8e2); }
+.row { display: grid; grid-template-columns: 104px 1fr; gap: 12px; margin: 12px 0; align-items: center; }
+.row > .label { color: var(--muted); }
+.row.top { align-items: start; }
+.row.top > .label { padding-top: 6px; }
+input[type=text], input[type=url], select { width: 100%; padding: 6px 9px; border: 1px solid #c4ccd4; border-radius: 3px; background: #fff; }
+.hint { font-size: 11px; color: var(--muted); margin: 4px 0 0; }
+.hint.bad { color: #c5221f; }
+.opts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.opt { min-width: 44px; height: 44px; padding: 3px; border: 1px solid var(--line); border-radius: 5px; background: var(--soft); display: grid; place-items: center; }
+.opt.text { padding: 0 12px; height: 32px; }
+.opt[aria-pressed=true] { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); background: #e3f1fe; }
+.sw { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #0003; padding: 0; }
+.sw[aria-pressed=true] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--blue); }
+input[type=color] { width: 32px; height: 26px; padding: 0; border: 1px solid #c4ccd4; border-radius: 3px; background: #fff; }
+.colors { margin-top: 9px; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 18px 0; }
+.drop { border: 1px dashed #a9b4bf; border-radius: 5px; padding: 10px 12px; margin-top: 8px; }
+.drop.over { border-color: var(--blue); background: #e3f1fe; }
+input[type=range] { width: 200px; }
+.empty { text-align: center; color: var(--muted); padding-top: 120px; }
+footer { display: flex; gap: 10px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--line); background: var(--soft); }
+#status { flex: 1; }
+#status.bad { color: #c5221f; }

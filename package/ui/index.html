@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shortcut Manager</title>
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<div id="body">
+  <aside>
+    <div class="bar"><button class="btn main" id="new" disabled>Add link</button></div>
+    <ul id="list"></ul>
+  </aside>
+  <section id="editor"></section>
+</div>
+<footer>
+  <span id="status" role="status">Loading…</span>
+  <button class="btn" id="discard" disabled>Discard</button>
+  <button class="btn main" id="apply" disabled>Apply changes</button>
+</footer>
+<input type="file" id="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+<script src="page.js"></script>
+</body>
+</html>
