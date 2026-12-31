@@ -35,16 +35,32 @@ regular app and opens in a new browser tab.
 
 ## Requirements
 
-- DSM 7.0 or later. Tested on DSM 7.4.1 only.
+- DSM 7.0 or later. Tested on DSM 7.2.2 (DS216j, ARM) and
+  DSM 7.4.1 (x86-64).
 - An administrator account. Only administrators can open the window.
 
 ## Installation
 
-1. Download the `.spk` file from the
-   [latest release](https://github.com/elmodos/dsm-shortcut-manager/releases/latest),
-   or [build it yourself](#building).
-2. In DSM, open **Package Center → Manual Install** and choose the `.spk` file.
-3. Reload the DSM page and open **Shortcut Manager** from the main menu.
+### From Package Center
+
+This way DSM also offers new versions as updates.
+
+1. Open **Package Center → Settings → Package Sources** and press **Add**.
+2. Enter any name and this location:
+
+   ```
+   https://elmodos.github.io/dsm-shortcut-manager/index.json
+   ```
+
+3. Open **Community** and install **Shortcut Manager**.
+4. Reload the DSM page and open **Shortcut Manager** from the main menu.
+
+### From a file
+
+Download the `.spk` file from the
+[latest release](https://github.com/elmodos/dsm-shortcut-manager/releases/latest)
+or [build it yourself](#building), then choose it in
+**Package Center → Manual Install**.
 
 The package is not signed by Synology, so DSM shows a warning about an unknown
 publisher during installation.
@@ -91,21 +107,22 @@ git tag v1.2.3-0010
 git push origin v1.2.3-0010
 ```
 
-GitHub Actions runs the tests, builds the package and publishes the release. It
-stops if the tag and `VERSION` differ.
+GitHub Actions runs the tests, builds the package, publishes the release and
+updates the package source. It stops if the tag and `VERSION` differ.
 
 ## Project structure
 
 | Path | Contents |
 |---|---|
 | `build.py` | Builds the `.spk` file |
+| `feed.py` | Creates the package source for Package Center |
 | `package/bin/links.py` | Stores the links and writes the DSM desktop config |
 | `package/ui/api.cgi` | Backend of the window, checks the DSM session |
 | `package/ui/manager.js` | DSM window and the *Apply changes* restart |
 | `package/ui/index.html`, `page.js`, `page.css` | The interface inside the window |
 | `assets/` | App icon, `icon.png` is exported from `icon.svg` at 1024×1024 |
 | `docs/` | Screenshots |
-| `tests/` | Backend tests |
+| `tests/` | Tests of the backend and the package source |
 
 ## How it works
 
