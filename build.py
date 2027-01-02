@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "0.1.0-0001"
+VERSION = "0.1.1-0001"
 APP = "SYNO.SDS.ShortcutManager"
 ICON_SIZES = (16, 24, 32, 48, 64, 72, 256)
 

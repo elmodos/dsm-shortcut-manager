@@ -198,7 +198,9 @@ function drawEditor() {
   const row = (label, ...kids) => el("div", { className: "row top" }, el("span", { className: "label" }, label), el("div", {}, ...kids));
   const pick = (text, on, change, node) => el("button", { className: "opt" + (node ? "" : " text"), title: text, "aria-label": text, "aria-pressed": on, onclick: () => set(change) }, node || text);
   const colors = (key, label) => el("div", { className: "opts colors" }, ...COLORS.map((c) => {
-    const b = el("button", { className: "sw", title: c, "aria-label": `${label} ${c}`, "aria-pressed": l[key] === c, onclick: () => set({ [key]: c }) }); b.style.background = c; return b;
+    const fill = canvas(1), g = fill.getContext("2d"); // drawn, because dark mode packages recolour CSS colours
+    g.fillStyle = c; g.fillRect(0, 0, 1, 1);
+    return el("button", { className: "sw", title: c, "aria-label": `${label} ${c}`, "aria-pressed": l[key] === c, onclick: () => set({ [key]: c }) }, fill);
   }), el("input", { type: "color", value: l[key], title: "Custom colour", "aria-label": `${label}: custom`, oninput: (e) => { l[key] = e.target.value; refresh(); }, onchange: () => set({}) }));
   const sample = (o) => icon({ ...l, ...o }, 36);
 
